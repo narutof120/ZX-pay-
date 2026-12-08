@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "name": "zappay-backend",
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/server.js"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "crons": [
+    {
+      "path": "/api/cron/verify-paytm-orders?secret=REPLACE_WITH_CRON_SECRET_ENV_VALUE",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}
